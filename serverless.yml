@@ -1,0 +1,31 @@
+service: ats-integration
+provider:
+  name: aws
+  runtime: python3.9
+  environment:
+    MOCK_MODE: true
+
+functions:
+  listJobs:
+    handler: handler.list_jobs
+    events:
+      - http:
+          path: jobs
+          method: get
+
+  createCandidate:
+    handler: handler.create_candidate_handler
+    events:
+      - http:
+          path: candidates
+          method: post
+
+  listApplications:
+    handler: handler.list_applications
+    events:
+      - http:
+          path: applications
+          method: get
+
+plugins:
+  - serverless-offline
